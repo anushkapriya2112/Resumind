@@ -1,5 +1,8 @@
 .DS_Store
 .env
+.env.*
+!.env.example
+file.env
 /node_modules/
 
 # React Router

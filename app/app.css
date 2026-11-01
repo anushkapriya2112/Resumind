@@ -1,143 +1,580 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
+
+@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* ==================================================
+   Resumind — Premium SaaS Design System
+================================================== */
+
 @theme {
-  --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
-    "Noto Color Emoji";
+  --font-sans: "Mona Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-dark-200: #475467;
-  --color-light-blue-100: #c1d3f81a;
-  --color-light-blue-200: #a7bff14d;
+  --color-primary: #5b50e6;
+  --color-primary-dark: #4538ca;
+  --color-secondary: #8b7cf6;
+  --color-accent: #eeecff;
 
-  --color-badge-green: #d5faf1;
-  --color-badge-red: #f9e3e2;
-  --color-badge-yellow: #fceed8;
+  --color-background: #f8f9fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f6fb;
 
-  --color-badge-green-text: #254d4a;
-  --color-badge-red-text: #752522;
-  --color-badge-yellow-text: #73321b;
+  --color-text-primary: #171a2b;
+  --color-text-secondary: #62677d;
+  --color-border: #e8eaf2;
 }
 
-html,
-body {
-  @apply bg-white;
+/* ==================================================
+   Global variables
+================================================== */
+
+:root {
+  color-scheme: light;
+
+  --page-bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface-muted: #f5f6fb;
+
+  --text-primary: #171a2b;
+  --text-secondary: #62677d;
+  --text-muted: #9297aa;
+
+  --border: #e8eaf2;
+  --border-strong: #dfe2ed;
+
+  --primary: #5b50e6;
+  --primary-hover: #4538ca;
+  --primary-soft: #eeecff;
+
+  --success: #15803d;
+  --success-soft: #ecfdf3;
+
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+
+  --warning: #b45309;
+  --warning-soft: #fffbeb;
+
+  --shadow-sm: 0 1px 3px rgb(23 26 43 / 4%),
+    0 1px 2px rgb(23 26 43 / 3%);
+
+  --shadow-md: 0 4px 12px rgb(23 26 43 / 5%),
+    0 2px 4px rgb(23 26 43 / 3%);
+
+  --shadow-lg: 0 12px 32px rgb(23 26 43 / 7%);
+
+  --shadow-primary: 0 5px 14px rgb(91 80 230 / 20%);
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+}
+
+/* ==================================================
+   Reset and base styles
+================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
   min-height: 100%;
-  margin: 0;
-  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
-main {
-  @apply min-h-screen pt-10;
+body {
+  min-height: 100vh;
+  margin: 0;
+
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+
+  background: var(--page-bg);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: var(--text-primary);
+  background: #ddd9ff;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(91 80 230 / 35%);
+  outline-offset: 3px;
+}
+
+/* ==================================================
+   Typography
+================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.7;
 }
 
 h1 {
-  @apply max-sm:text-3xl text-5xl leading-tight font-semibold text-center;
-  background: linear-gradient(to right, #ab8c95, #000000, #8e97c5);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  line-height: 1.1;
 }
 
 h2 {
-  @apply max-sm:text-base text-lg font-normal;
-  color: var(--color-dark-200);
+  line-height: 1.2;
 }
 
-@layer components {
-  /* Main page layout */
-  .main-section {
-    @apply flex flex-col items-center gap-10 pt-10 px-6 max-w-7xl mx-auto w-full pb-16;
-  }
+h3 {
+  line-height: 1.3;
+}
 
-  .page-heading {
-    @apply flex flex-col items-center gap-3 text-center max-w-3xl;
-  }
+/* ==================================================
+   Shared layout
+================================================== */
 
-  /* Responsive 3-card grid */
-  .resumes-grid {
-    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full;
-  }
+.main-section {
+  width: 100%;
+  min-height: 100vh;
 
-  /* Single Card container */
-  .resume-card {
-    @apply flex flex-col gap-4 bg-white rounded-2xl p-5 shadow-sm border border-gray-100 w-full transition-all duration-300 hover:shadow-md;
-  }
+  padding: 2.5rem clamp(1rem, 4vw, 4rem);
+}
 
-  /* Header inside card */
-  .resume-card-header {
-    @apply flex flex-row items-center justify-between gap-4 w-full;
-  }
+.page-heading {
+  margin-bottom: 2.25rem;
+}
 
-  /* Gradient border around image preview */
-  .gradient-border {
-    @apply p-2 rounded-2xl overflow-hidden;
-    background: linear-gradient(
-      to bottom,
-      var(--color-light-blue-100),
-      var(--color-light-blue-200)
-    );
-  }
+.page-heading h1 {
+  margin-bottom: 0.625rem;
 
-  /* Navbar */
-  .navbar {
-    @apply flex flex-row justify-between items-center bg-white rounded-full p-4 w-full px-8 max-w-[1200px] mx-auto shadow-sm;
-  }
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+}
 
-  .primary-button {
-    @apply text-white rounded-full px-5 py-2 cursor-pointer font-medium;
-    background: linear-gradient(to bottom, #8e98ff, #606beb);
-  }
+.page-heading p {
+  max-width: 44rem;
+  margin: 0;
+
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+/* ==================================================
+   Navbar
+================================================== */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+
+  width: 100%;
+  padding: 1rem clamp(1rem, 4vw, 4rem);
+
+  background: rgb(255 255 255 / 88%);
+  border-bottom: 1px solid var(--border);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.navbar a {
+  transition:
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.navbar a:hover {
+  color: var(--primary);
+}
+
+/* ==================================================
+   Buttons
+================================================== */
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+
+  min-height: 2.875rem;
+  padding: 0.75rem 1.375rem;
+
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: center;
+
+  background: var(--primary);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-primary);
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.primary-button:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgb(91 80 230 / 25%);
+}
+
+.primary-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: var(--shadow-primary);
+}
+
+.primary-button:disabled {
+  opacity: 0.55;
+  box-shadow: none;
 }
 
 .auth-button {
-  @apply rounded-full py-3 px-8 cursor-pointer w-full text-base font-semibold text-white shadow-md transition-all duration-300 hover:opacity-90;
-  background: linear-gradient(to bottom, #8e98ff, #606beb);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+
+  min-height: 2.875rem;
+  padding: 0.75rem 1.375rem;
+
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+  font-weight: 600;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
 
-/* Label styles */
-label {
-  @apply text-base font-medium text-gray-600;
+.auth-button:hover:not(:disabled) {
+  color: var(--primary);
+  background: var(--primary-soft);
+  border-color: #d7d2ff;
+  transform: translateY(-1px);
 }
 
-/* Base input and textarea styling */
+.auth-button:disabled {
+  opacity: 0.55;
+}
+
+/* ==================================================
+   Forms
+================================================== */
+
+.form-div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  width: 100%;
+}
+
+.form-div label {
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
 input,
-textarea {
-  @apply w-full p-4 rounded-2xl bg-white border-none outline-none text-gray-800 placeholder-gray-400 text-base;
-  box-shadow: inset 0 0 12px 0 rgba(36, 99, 235, 0.08);
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.875rem;
+
+  padding: 0.8rem 0.95rem;
+
+  color: var(--text-primary);
+  font-size: 0.9375rem;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+
+  outline: none;
+
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+  border-color: #c9cce0;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgb(91 80 230 / 10%);
 }
 
 textarea {
+  min-height: 8rem;
   resize: vertical;
+  line-height: 1.7;
 }
 
-/* Form block */
-.form-div {
-  @apply flex flex-col items-start gap-2 w-full;
+input:disabled,
+textarea:disabled,
+select:disabled {
+  color: var(--text-muted);
+  background: #f4f5f9;
+  cursor: not-allowed;
 }
 
-/* Submit button matching tutorial */
-.primary-button {
-  @apply w-full py-4 rounded-full text-white font-semibold text-base shadow-md cursor-pointer transition-opacity duration-300 hover:opacity-90;
-  background: linear-gradient(to bottom, #8e98ff, #606beb);
+/* ==================================================
+   Resume cards and grids
+================================================== */
+
+.resumes-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 19rem), 1fr)
+  );
+
+  gap: 1.5rem;
+
+  width: 100%;
 }
 
-.navbar {
-  @apply flex flex-row justify-between items-center bg-white rounded-full py-3 px-8 w-full max-w-[1200px] mx-auto shadow-sm;
+.resume-card {
+  min-width: 0;
+  overflow: hidden;
+
+  background: var(--surface);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+
+  box-shadow: var(--shadow-sm);
+
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
 }
 
-.form-div {
-  @apply flex flex-col items-start gap-2 w-full;
+.resume-card:hover {
+  transform: translateY(-3px);
+
+  border-color: #d8d4ff;
+
+  box-shadow: var(--shadow-lg);
 }
 
-input,
-textarea {
-  @apply w-full p-4 rounded-2xl bg-white border-none outline-none text-gray-800 placeholder-gray-400 text-sm;
-  box-shadow: inset 0 0 12px 0 rgba(36, 99, 235, 0.08);
+.resume-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+
+  padding: 1.125rem 1.25rem;
+
+  background: #fafaff;
+
+  border-bottom: 1px solid var(--border);
 }
 
-.primary-button {
-  @apply rounded-full text-white font-semibold cursor-pointer transition-all duration-300 hover:opacity-90 flex items-center justify-center;
-  background: linear-gradient(to bottom, #8e98ff, #606beb);
+/* ==================================================
+   Gradient border utility
+================================================== */
+
+.gradient-border {
+  position: relative;
+  isolation: isolate;
+
+  border-radius: var(--radius-xl);
+}
+
+.gradient-border::before {
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+
+  content: "";
+
+  background: linear-gradient(
+    135deg,
+    #a99dfb,
+    #5b50e6,
+    #dedaff
+  );
+
+  border-radius: inherit;
+}
+
+/* ==================================================
+   Surface utilities
+================================================== */
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+
+.muted-surface {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ==================================================
+   Scrollbar
+================================================== */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d9dbe7;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8bbd0;
+}
+
+/* ==================================================
+   Reduced motion
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==================================================
+   Responsive adjustments
+================================================== */
+
+@media (max-width: 768px) {
+  .main-section {
+    padding: 1.75rem 1rem;
+  }
+
+  .navbar {
+    padding: 0.875rem 1rem;
+  }
+
+  .page-heading {
+    margin-bottom: 1.75rem;
+  }
+
+  .resume-card-header {
+    padding: 1rem;
+  }
+
+  .resumes-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-section {
+    padding: 1.25rem 0.875rem;
+  }
+
+  .navbar {
+    gap: 0.75rem;
+  }
+
+  .primary-button,
+  .auth-button {
+    min-height: 2.75rem;
+  }
+
+  .page-heading h1 {
+    font-size: 2rem;
+  }
 }
