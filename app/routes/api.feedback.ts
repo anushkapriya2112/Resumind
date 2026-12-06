@@ -11,6 +11,57 @@ type FeedbackRequest = {
 
 const apiKey = process.env.GEMINI_API_KEY;
 
+// Confirm that this model ID is available to your Gemini API key.
+const MODEL_NAME = "gemini-3.8-flash";
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isTemporaryError(error: unknown): boolean {
+  const message =
+    error instanceof Error ? error.message : String(error);
+
+  return (
+    message.includes("503") ||
+    message.includes("UNAVAILABLE") ||
+    message.includes("429") ||
+    message.includes("RESOURCE_EXHAUSTED") ||
+    message.toLowerCase().includes("high demand")
+  );
+}
+
+async function generateWithRetry(
+  ai: GoogleGenAI,
+  contents: Parameters<
+    typeof ai.models.generateContent
+  >[0]["contents"],
+  config: Parameters<
+    typeof ai.models.generateContent
+  >[0]["config"]
+) {
+  const maxAttempts = 3;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      return await ai.models.generateContent({
+        model: MODEL_NAME,
+        contents,
+        config,
+      });
+    } catch (error) {
+      if (!isTemporaryError(error) || attempt === maxAttempts) {
+        throw error;
+      }
+
+      // Wait 2 seconds, then 4 seconds before retrying.
+      await wait(attempt * 2000);
+    }
+  }
+
+  throw new Error("Gemini request failed after retries.");
+}
+
 export async function action({ request }: Route.ActionArgs) {
   if (request.method !== "POST") {
     return Response.json(
@@ -20,7 +71,9 @@ export async function action({ request }: Route.ActionArgs) {
   }
 
   if (!apiKey) {
-    console.error("GEMINI_API_KEY is missing from the server environment.");
+    console.error(
+      "GEMINI_API_KEY is missing from the server environment."
+    );
 
     return Response.json(
       { error: "Gemini is not configured on the server." },
@@ -45,7 +98,10 @@ export async function action({ request }: Route.ActionArgs) {
       !jobDescription?.trim()
     ) {
       return Response.json(
-        { error: "Please provide the resume and job details." },
+        {
+          error:
+            "Please provide the resume and job details.",
+        },
         { status: 400 }
       );
     }
@@ -137,9 +193,9 @@ Scoring:
 - For toneAndStyle, content, structure, and skills, each tip must also include "explanation".
 `;
 
-    const response = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
-      contents: [
+    const response = await generateWithRetry(
+      ai,
+      [
         {
           role: "user",
           parts: [
@@ -153,10 +209,10 @@ Scoring:
           ],
         },
       ],
-      config: {
+      {
         responseMimeType: "application/json",
-      },
-    });
+      }
+    );
 
     const responseText = response.text;
 
@@ -168,16 +224,22 @@ Scoring:
 
     return Response.json({ feedback });
   } catch (error) {
-    console.error("Gemini feedback request failed:", error);
+    console.error(
+      "Gemini feedback request failed:",
+      error
+    );
+
+    const temporary = isTemporaryError(error);
 
     return Response.json(
       {
-        error:
-          error instanceof Error
-            ? error.message
-            : "Failed to analyze the resume.",
+        error: temporary
+          ? "The AI service is temporarily busy. Please try again in a minute."
+          : "Failed to analyze the resume. Please try again.",
       },
-      { status: 500 }
+      {
+        status: temporary ? 503 : 500,
+      }
     );
   }
 }

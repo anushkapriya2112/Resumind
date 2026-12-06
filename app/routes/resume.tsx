@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import ATS from "~/components/ATS";
+import ATS from "~/components/ATS.tsx";
 import Details from "~/components/Details";
 import Summary from "~/components/Summary";
 import { supabase } from "~/lib/supabase";
@@ -59,13 +59,16 @@ const Resume = () => {
   const [imageUrl, setImageUrl] = useState("");
   const [resumeUrl, setResumeUrl] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [loadError, setLoadError] = useState("");
 
   useEffect(() => {
     let isActive = true;
 
     const loadResume = async () => {
       if (!id) {
-        navigate("/");
+        if (isActive) {
+          setLoadError("This review link is missing its resume ID.");
+        }
         return;
       }
 
@@ -89,7 +92,11 @@ const Resume = () => {
 
         if (resumeError || !resume) {
           console.error("Could not load resume record:", resumeError);
-          navigate("/");
+          if (isActive) {
+            setLoadError(
+              resumeError?.message ?? "No saved review was found for this link."
+            );
+          }
           return;
         }
 
@@ -107,6 +114,13 @@ const Resume = () => {
             "Could not create resume file URLs:",
             resumeFile.error || imageFile.error,
           );
+          if (isActive) {
+            setLoadError(
+              resumeFile.error?.message ??
+                imageFile.error?.message ??
+                "Could not create links to the saved resume files."
+            );
+          }
           return;
         }
 
@@ -117,6 +131,11 @@ const Resume = () => {
         setFeedback(resume.feedback as Feedback);
       } catch (error) {
         console.error("Failed to load resume:", error);
+        if (isActive) {
+          setLoadError(
+            error instanceof Error ? error.message : "An unexpected error occurred."
+          );
+        }
       } finally {
         if (isActive) {
           setIsLoading(false);
@@ -306,8 +325,8 @@ const Resume = () => {
                 Review unavailable
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                We couldn’t load this resume review. Please return to the
-                homepage and try again.
+                {loadError ||
+                  "We couldn’t load this resume review. Please try again."}
               </p>
               <Link
                 to="/"

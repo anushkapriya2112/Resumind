@@ -10,6 +10,7 @@ const ResumeCard = ({
   return (
     <Link
       to={`/resume/${id}`}
+      reloadDocument
       className="resume-card group flex flex-col gap-5 rounded-2xl p-5 transition-all duration-300 sm:p-6"
     >
       {/* Resume details */}
